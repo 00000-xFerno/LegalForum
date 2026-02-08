@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com https://appleid.apple.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; object-src 'none';">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Login - LegalForum</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>LegalForum</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="#">Categories</a>
+            <a href="#">About</a>
+        </nav>
+    </header>
+    <main>
+        <section class="login-section">
+            <h2>Sign In</h2>
+            <form id="login-form">
+                <label for="email">Email or Phone:</label>
+                <input type="text" id="email" name="email" required>
+                <button type="button" id="send-code">Send Verification Code</button>
+                <label for="code">Verification Code:</label>
+                <input type="text" id="code" name="code" required>
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+                <button type="submit">Sign In</button>
+            </form>
+        </section>
+        <section class="profile-section" id="profile-section" style="display: none;">
+            <h2>User Profile</h2>
+            <div class="profile-pic">
+                <img src="https://via.placeholder.com/150" alt="Profile Picture" id="profile-pic">
+                <br>
+                <input type="file" id="pfp-upload" accept="image/*">
+                <button onclick="uploadPFP()">Upload Profile Picture</button>
+            </div>
+            <div class="bio">
+                <label for="bio-text">Bio:</label>
+                <textarea id="bio-text" rows="4" cols="50" placeholder="Enter your bio here..."></textarea>
+                <br>
+                <button onclick="saveBio()">Save Bio</button>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 LegalForum. All rights reserved.</p>
+    </footer>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
